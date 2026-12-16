@@ -1,96 +1,124 @@
 import Image from 'next/image';
-import { SITE, CONTACT, MEDIA, SOCIAL } from '@/lib/constants';
+import { CONTACT, MAPS_URL, MEDIA, NAV_ITEMS, SITE, WHATSAPP_URL } from '@/lib/constants';
 
 export default function Footer() {
-  return (
-    <footer
-      id="footer"
-      data-section="footer"
-      className="bg-dark text-white/80"
-    >
-      {/* Top rule */}
-      <div className="w-full h-px bg-white/10" />
+  const year = new Date().getFullYear();
 
-      <div className="content-max py-16 md:py-24">
-        {/* Upper: Brand + Nav + Contact */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+  return (
+    <footer id="footer" data-section="footer" className="relative bg-[#1C1916] text-white/80 overflow-hidden">
+      {/* Closing call-to-action band */}
+      <div className="relative border-b border-white/10">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-[radial-gradient(60%_80%_at_50%_0%,rgba(192,154,107,0.18),transparent_70%)]"
+        />
+        <div className="content-max relative py-16 md:py-24 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+          <div>
+            <p className="eyebrow eyebrow-light mb-5">{SITE.status}</p>
+            <p className="heading-editorial text-4xl sm:text-5xl md:text-6xl text-white max-w-3xl">
+              Your address in the sky <span className="italic text-[#E6CFA8]">awaits.</span>
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="#enquire" className="btn btn-primary">
+              Book a Private Viewing
+            </a>
+            <a href={`tel:${CONTACT.phone}`} className="btn btn-glass">
+              Call {CONTACT.phoneDisplay}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="content-max py-14 md:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-12 md:gap-8">
           {/* Brand */}
-          <div className="md:col-span-4">
+          <div className="sm:col-span-2 md:col-span-5">
             <div className="flex items-center gap-3 mb-6">
-              <Image
-                src={MEDIA.logo}
-                alt={SITE.name}
-                width={48}
-                height={48}
-                className="w-11 h-11 object-contain"
-              />
-              <div>
-                <span className="block text-sm font-medium tracking-[0.2em] uppercase text-white/90">Harmony</span>
-                <span className="block text-[10px] tracking-[0.25em] uppercase text-white/50">Harikesh</span>
-              </div>
+              <Image src={MEDIA.logo} alt="" width={48} height={48} className="w-11 h-11 object-contain" />
+              <p className="heading-editorial text-2xl text-white">{SITE.name}</p>
             </div>
-            <p className="text-sm text-white/50 leading-relaxed max-w-xs">
-              Gujarat&apos;s first iconic project. {SITE.type} with {SITE.features[0]} and {SITE.features[1]} at Science City Road, Ahmedabad.
+            <p className="text-sm text-white/65 leading-relaxed max-w-sm">
+              Gujarat&apos;s first iconic project. {SITE.type} with {SITE.features[0]} and {SITE.features[1]} at
+              Science City Road, Ahmedabad.
+            </p>
+            <p className="mt-6 text-[10px] font-mono tracking-[0.22em] uppercase text-[#C09A6B]">
+              Developed by {SITE.developer}
             </p>
           </div>
 
           {/* Navigation */}
-          <div className="md:col-span-3 md:col-start-6">
-            <h4 className="text-[10px] font-medium tracking-[0.2em] uppercase text-white/30 mb-6">Navigate</h4>
-            <nav className="flex flex-col gap-3">
-              {['Architecture', 'Lifestyle', 'Location', 'Campaigns'].map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className="text-sm text-white/60 hover:text-white transition-colors duration-300"
-                >
-                  {item}
-                </a>
+          <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
+            <h2 className="text-[10px] font-medium tracking-[0.22em] uppercase text-white/55 mb-6">Navigation</h2>
+            <ul className="flex flex-col gap-3">
+              {[...NAV_ITEMS, { label: 'Enquire', href: '#enquire' }].map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="link-underline text-sm text-white/75 hover:text-white">
+                    {item.label}
+                  </a>
+                </li>
               ))}
-            </nav>
-          </div>
+            </ul>
+          </nav>
 
-          {/* Private Sales Desk */}
+          {/* Private sales desk */}
           <div className="md:col-span-3">
-            <h4 className="text-[10px] font-medium tracking-[0.2em] uppercase text-white/30 mb-6">Private Sales Desk</h4>
-            <div className="flex flex-col gap-3">
-              <a
-                href={`tel:${CONTACT.phone}`}
-                className="text-sm text-white/60 hover:text-white transition-colors"
-              >
-                {CONTACT.phoneDisplay}
-              </a>
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="text-sm text-white/60 hover:text-white transition-colors"
-              >
-                {CONTACT.email}
-              </a>
-              <p className="text-sm text-white/40 leading-relaxed mt-2">
-                {CONTACT.address}
-              </p>
-            </div>
+            <h2 className="text-[10px] font-medium tracking-[0.22em] uppercase text-white/55 mb-6">Private Sales Desk</h2>
+            <ul className="flex flex-col gap-4 text-sm">
+              <li>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-white/75 hover:text-white transition-colors">
+                  <Icon d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  <span>{CONTACT.address}</span>
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${CONTACT.phone}`} className="flex gap-3 text-white/75 hover:text-white transition-colors">
+                  <Icon d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  <span>{CONTACT.phoneDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${CONTACT.email}`} className="flex gap-3 text-white/75 hover:text-white transition-colors break-all">
+                  <Icon d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  <span>{CONTACT.email}</span>
+                </a>
+              </li>
+              <li>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-white/75 hover:text-white transition-colors">
+                  <Icon d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+                  <span>WhatsApp Concierge</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="w-full h-px bg-white/10 my-12" />
-
-        {/* Bottom: Legal + Copyright */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <div className="flex flex-col gap-1">
-            <p className="text-[10px] tracking-[0.1em] uppercase text-white/30">
-              RERA Registration No: {SITE.rera}
-            </p>
-            <p className="text-[10px] tracking-[0.1em] uppercase text-white/30">
-              {SITE.developer}
-            </p>
-          </div>
-          <p className="text-[10px] tracking-[0.1em] uppercase text-white/30">
-            &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
+        {/* Legal + copyright */}
+        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[11px] tracking-[0.08em] text-white/55">
+          <p className="flex items-center gap-2">
+            <svg className="w-4 h-4 text-[#C09A6B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            RERA Registration No: {SITE.rera}
           </p>
+          <div className="flex items-center gap-6">
+            <p>
+              &copy; {year} {SITE.name}. All rights reserved.
+            </p>
+            <a href="#hero" className="link-underline text-white/75 hover:text-white uppercase tracking-[0.18em]">
+              Back to top ↑
+            </a>
+          </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg className="w-4 h-4 mt-0.5 shrink-0 text-[#C09A6B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d={d} />
+    </svg>
   );
 }

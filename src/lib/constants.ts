@@ -21,11 +21,34 @@ export const CONTACT = {
 export const MAPS_URL =
   'https://maps.google.com/?q=Harmony+Harikesh+Science+City+Road+Ahmedabad';
 
-export const SOCIAL = {
-  instagram: '#',
-  facebook: '#',
-  youtube: '#',
-} as const;
+export const WHATSAPP_URL = `https://wa.me/${CONTACT.whatsapp.replace('+', '')}?text=${encodeURIComponent(
+  "Hi, I'm interested in Harmony Harikesh"
+)}`;
+
+/** Public site URL used for canonical/Open Graph URLs. Override with NEXT_PUBLIC_SITE_URL. */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000');
+
+/** Primary navigation — shared by the header and footer so they never drift apart. */
+export const NAV_ITEMS = [
+  { label: 'Architecture', href: '#architecture' },
+  { label: 'Residences', href: '#lifestyle' },
+  { label: 'Location', href: '#location' },
+  { label: 'Campaigns', href: '#rj-kunal' },
+  { label: 'Gallery', href: '#gallery' },
+] as const;
+
+/** Verified project facts, reused across sections. */
+export const HIGHLIGHTS = [
+  { value: '31', label: 'Storeys' },
+  { value: '3', label: 'Iconic Towers' },
+  { value: '4 BHK', label: 'Sky Living' },
+  { value: '2', label: 'Living Rooms' },
+  { value: '360°', label: 'Panoramic Views' },
+] as const;
 
 /* ── Media paths ─────────────────────────────────────── */
 
@@ -86,6 +109,33 @@ export const MEDIA = {
     dhruvik: {
       video:
         'https://lmslhpm3dkciwcny.public.blob.vercel-storage.com/Harmony%20Harikesh%20X%20Dhruvik%20Parekh.mp4',
+      hero: '/media/campaign-images/Harmony_Harikesh_Dhruvik__030.0s__skywalk.jpg',
+      stills: [
+        '/media/campaign-images/Harmony_Harikesh_Dhruvik__012.0s__tower_aerial.jpg',
+        '/media/campaign-images/Harmony_Harikesh_Dhruvik__020.0s__living_room.jpg',
+        '/media/campaign-images/Harmony_Harikesh_Dhruvik__045.0s__master_bedroom.jpg',
+      ],
     },
   },
 } as const;
+
+/* ── Gallery ─────────────────────────────────────────── */
+
+export type GalleryCategory = 'Architecture' | 'Interiors' | 'Amenities';
+
+export const GALLERY: { src: string; alt: string; category: GalleryCategory; portrait?: boolean }[] = [
+  { src: MEDIA.towers.front, alt: 'The three 31-storey towers linked by the suspended skywalk', category: 'Architecture' },
+  { src: '/media/campaign-images/Harmony_Harikesh_Dhruvik__020.0s__living_room.jpg', alt: 'Living room with full-height windows and sheer drapes', category: 'Interiors', portrait: true },
+  { src: MEDIA.architecture.skyDeck, alt: 'Aerial view of the sky deck and podium amenities', category: 'Amenities' },
+  { src: '/media/campaign-images/Harmony_Harikesh_Dhruvik__030.0s__skywalk.jpg', alt: 'Walking the suspended skywalk between the towers', category: 'Architecture', portrait: true },
+  { src: MEDIA.architecture.entrance, alt: 'Double-height entrance foyer', category: 'Amenities' },
+  { src: '/media/campaign-images/Harmony_Harikesh_Dhruvik__045.0s__master_bedroom.jpg', alt: 'Master bedroom with timber-panelled headboard wall', category: 'Interiors', portrait: true },
+  { src: MEDIA.towers.angled, alt: 'Angled view of the tower facade and recessed balconies', category: 'Architecture', portrait: true },
+  { src: MEDIA.architecture.clubhouse, alt: 'Clubhouse lit for the evening', category: 'Amenities' },
+  { src: '/media/campaign-images/Harmony_Harikesh_Nidhi__026.0s__living_room_wide.jpg', alt: 'Wide view of a furnished living room', category: 'Interiors', portrait: true },
+  { src: '/media/campaign-images/Harmony_Harikesh_Nidhi__050.0s__sports_amenity.jpg', alt: 'Sports court within the podium amenities', category: 'Amenities', portrait: true },
+  { src: MEDIA.towers.skyline, alt: 'Harmony Harikesh on the Science City Road skyline', category: 'Architecture' },
+  { src: '/media/campaign-images/RJ_Kunalbhai_X_Harmony__042.0s__living_room.jpg', alt: 'Living room with dining area beyond', category: 'Interiors', portrait: true },
+  { src: '/media/campaign-images/Harmony_Harikesh_Nidhi__048.0s__clubhouse.jpg', alt: "Children's play area among the ground-floor amenities", category: 'Amenities', portrait: true },
+  { src: '/media/campaign-images/Harmony_Harikesh_Dhruvik__012.0s__tower_aerial.jpg', alt: 'Aerial view of the three towers above Science City Road', category: 'Architecture', portrait: true },
+];

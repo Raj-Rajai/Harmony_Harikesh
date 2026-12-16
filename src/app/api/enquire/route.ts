@@ -10,10 +10,20 @@ const ENTRY_IDS = {
   interest: 'entry.1470575216',
 };
 
+const PHONE_RE = /^[+]?[\d\s-]{8,15}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_LEN = { name: 120, phone: 20, email: 254, interest: 1000 };
+
 export async function POST(request: Request) {
+  let body: Record<string, unknown>;
   try {
-    const body = await request.json();
-    const { name, phone, email, interest } = body;
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ success: false, error: 'Invalid request.' }, { status: 400 });
+  }
+
+  try {
+    const { name, phone, email, interest } = body ?? {};
 
     // Strict validation
     if (!name || typeof name !== 'string' || !name.trim()) {
@@ -31,6 +41,30 @@ export async function POST(request: Request) {
     if (!email || typeof email !== 'string' || !email.trim()) {
       return NextResponse.json(
         { success: false, error: 'Email Address is required.' },
+        { status: 400 }
+      );
+    }
+
+    if (!PHONE_RE.test(phone.trim())) {
+      return NextResponse.json(
+        { success: false, error: 'Enter a valid phone number.' },
+        { status: 400 }
+      );
+    }
+    if (!EMAIL_RE.test(email.trim())) {
+      return NextResponse.json(
+        { success: false, error: 'Enter a valid email address.' },
+        { status: 400 }
+      );
+    }
+    if (
+      name.length > MAX_LEN.name ||
+      phone.length > MAX_LEN.phone ||
+      email.length > MAX_LEN.email ||
+      (typeof interest === 'string' && interest.length > MAX_LEN.interest)
+    ) {
+      return NextResponse.json(
+        { success: false, error: 'One or more fields are too long.' },
         { status: 400 }
       );
     }
@@ -68,7 +102,7 @@ export async function POST(request: Request) {
         error:
           'Unable to submit enquiry at this time. Please try again or contact our private sales desk directly.',
       },
-      { status: response.status || 500 }
+      { status: 502 }
     );
   } catch (error) {
     console.error('Enquiry API Error:', error);

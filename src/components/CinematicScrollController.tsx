@@ -1,45 +1,22 @@
 'use client';
 
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* ── Precise Finger Anchor on urvashi-scrolling.webp ── */
-/* Pixel-verified fingertip on (3375, 6000) canvas at x=2925, y=2559 */
-const FINGER_ANCHOR = { x: 0.8667, y: 0.4265 };
-
 const isMobile = () => typeof window !== 'undefined' && window.innerWidth < 768;
 
+/**
+ * Orchestrates the page's scroll choreography (Urvashi's journey, reveals, parallax).
+ * All content is visible in the server-rendered markup; every hidden/"before" state is
+ * applied here, so visitors with reduced motion (or without JS) always see the content.
+ */
 export default function CinematicScrollController() {
-  const ctxRef = useRef<gsap.Context | null>(null);
-
-  /* Calculate exact fingertip position in viewport or target relative coordinates */
-  const getFingertipCoordinates = useCallback((urvashiWrapper: HTMLElement, targetContainer?: HTMLElement) => {
-    const uRect = urvashiWrapper.getBoundingClientRect();
-    const fingerVx = uRect.left + uRect.width * FINGER_ANCHOR.x;
-    const fingerVy = uRect.top + uRect.height * FINGER_ANCHOR.y;
-
-    if (!targetContainer) {
-      return { x: fingerVx, y: fingerVy };
-    }
-
-    const tRect = targetContainer.getBoundingClientRect();
-    const relX = ((fingerVx - tRect.left) / tRect.width) * 100;
-    const relY = ((fingerVy - tRect.top) / tRect.height) * 100;
-
-    return {
-      x: Math.max(0, Math.min(100, relX)),
-      y: Math.max(0, Math.min(100, relY)),
-    };
-  }, []);
-
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
-
-    const cleanupFns: (() => void)[] = [];
 
     const ctx = gsap.context(() => {
       /* ── Cache Key Elements ───────────────────────── */
@@ -57,7 +34,6 @@ export default function CinematicScrollController() {
       const sLocation = document.querySelector('[data-section="location"]') as HTMLElement;
 
       const urvashiLayer = document.getElementById('urvashi-character-layer') as HTMLElement;
-      const urvashiWrapper = urvashiLayer?.querySelector('.urvashi-img-wrapper') as HTMLElement;
 
       if (!sHero || !sVideo || !sArtwork || !urvashiLayer) return;
 
@@ -121,64 +97,8 @@ export default function CinematicScrollController() {
          02 — DEDICATED CAMPAIGN VIDEO (Urvashi_Rautela.mp4)
          Directly below Section 01 (3-building hero).
          ══════════════════════════════════════════════════════ */
-      const video = sVideo.querySelector('.video-player-element') as HTMLVideoElement;
+      /* Playback (play when ≥5% visible, pause otherwise) lives in S02_CampaignArtwork. */
       const videoContainer = sVideo.querySelector('.video-window-container') as HTMLElement;
-
-      if (video) {
-        video.muted = true;
-        video.playsInline = true;
-      }
-
-      /* 
-        1. Real-Time >= 5% Visibility Playback Controller:
-        - When video window is >= 5% visible in viewport (even when entering at bottom or leaving at top): PLAY!
-        - Plays continuously during scrolling, mid-scrolling, or paused.
-        - When less than 5% (4% ~ 2% or 0%) is visible: PAUSE!
-        - Strict natural 1x continuous playback (no currentTime scrubbing).
-      */
-      const checkVideoVisibility = () => {
-        if (!video) return;
-        const rect = video.getBoundingClientRect();
-        const vh = window.innerHeight;
-
-        const visibleTop = Math.max(0, rect.top);
-        const visibleBottom = Math.min(vh, rect.bottom);
-        const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-        const visibleRatio = rect.height > 0 ? visibleHeight / rect.height : 0;
-
-        if (visibleRatio >= 0.05) {
-          if (video.paused) {
-            video.play().catch(() => {});
-          }
-        } else {
-          if (!video.paused) {
-            video.pause();
-          }
-        }
-      };
-
-      cleanupFns.push(() => {
-        window.removeEventListener('scroll', checkVideoVisibility);
-        window.removeEventListener('resize', checkVideoVisibility);
-        videoObserver.disconnect();
-      });
-
-      window.addEventListener('scroll', checkVideoVisibility, { passive: true });
-      window.addEventListener('resize', checkVideoVisibility, { passive: true });
-
-      const videoObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio >= 0.05) {
-            if (video && video.paused) video.play().catch(() => {});
-          } else {
-            if (video && !video.paused) video.pause();
-          }
-        });
-      }, {
-        threshold: [0, 0.02, 0.03, 0.04, 0.05, 0.06, 0.1, 0.25, 0.5, 0.75, 1.0],
-      });
-      videoObserver.observe(video);
-      checkVideoVisibility();
 
       /* Video container scroll behavior: clean, unhijacked native scrolling */
       if (videoContainer) {
@@ -197,11 +117,9 @@ export default function CinematicScrollController() {
             onEnter: () => {
               // Strictly keep Urvashi hidden inside video section to avoid double Urvashi
               gsap.set(urvashiLayer, { autoAlpha: 0 });
-              checkVideoVisibility();
             },
             onEnterBack: () => {
               gsap.set(urvashiLayer, { autoAlpha: 0 });
-              checkVideoVisibility();
             },
           },
         });
@@ -253,9 +171,6 @@ export default function CinematicScrollController() {
           start: 'top 25%',
           end: 'bottom 20%',
           scrub: 0.8,
-          onLeaveBack: () => {
-            // Smoothly hand back to emergence timeline
-          },
         },
       });
 
@@ -280,6 +195,8 @@ export default function CinematicScrollController() {
         rotation: -1.5,
         ease: 'power1.out',
         duration: 1,
+        /* Don't render this start state on load — it made Urvashi appear over the hero. */
+        immediateRender: false,
       }, 0);
 
       /* Zoomed-out wireframe artwork has subtle, elegant optical breathing */
@@ -386,6 +303,7 @@ export default function CinematicScrollController() {
         });
 
         if (towerMask) {
+          gsap.set(towerMask, { clipPath: 'circle(0% at 50% 50%)', opacity: 0 });
           const towerTimeline = gsap.timeline({
             scrollTrigger: {
               trigger: sTower,
@@ -455,7 +373,8 @@ export default function CinematicScrollController() {
               scale: 0.94,
               opacity: 0.85,
             }, {
-              clipPath: 'inset(0% 0% 0% 0%)',
+              /* Negative inset at rest so the frame's drop shadow isn't clipped */
+              clipPath: 'inset(-8% -8% -8% -8%)',
               scale: 1.0,
               opacity: 1,
               ease: 'power2.out',
@@ -530,7 +449,7 @@ export default function CinematicScrollController() {
         });
 
         if (returnText) {
-          returnTimeline.to(returnText, {
+          returnTimeline.fromTo(returnText, { opacity: 0, y: 0 }, {
             opacity: 1,
             y: -15,
             duration: 0.6,
@@ -558,11 +477,14 @@ export default function CinematicScrollController() {
         });
 
         if (revealContainer) {
+          gsap.set(revealContainer, { opacity: 0, clipPath: 'circle(0% at 50% 50%)' });
+          /* Completes while the section's top reaches the upper third, so the content is
+             fully revealed by the time the visitor is reading it. */
           const lifestyleTimeline = gsap.timeline({
             scrollTrigger: {
               trigger: sLifestyle,
-              start: 'top 80%',
-              end: 'center 40%',
+              start: 'top 85%',
+              end: 'top 20%',
               scrub: 1,
             },
           });
@@ -593,7 +515,7 @@ export default function CinematicScrollController() {
         });
 
         /* Road line drawing animation */
-        const roadLines = sLocation.querySelectorAll('line, path');
+        const roadLines = sLocation.querySelectorAll('[data-road]');
         roadLines.forEach((line) => {
           const length = (line as SVGGeometryElement).getTotalLength?.();
           if (length) {
@@ -612,8 +534,7 @@ export default function CinematicScrollController() {
         });
 
         /* Pulsing gold Harmony Harikesh marker */
-        const marker = sLocation.querySelector('circle[fill="#C09A6B"]');
-        if (marker) {
+        sLocation.querySelectorAll('[data-map-marker]').forEach((marker) => {
           gsap.from(marker, {
             scale: 0,
             transformOrigin: 'center center',
@@ -625,8 +546,23 @@ export default function CinematicScrollController() {
               toggleActions: 'play none none reverse',
             },
           });
-        }
+        });
       }
+
+      /* ══════════════════════════════════════════════════════
+         GALLERY + ENQUIRY — heading entrances
+         ══════════════════════════════════════════════════════ */
+      document.querySelectorAll('[data-section="gallery"], [data-section="enquiry"]').forEach((section) => {
+        const heading = section.querySelector('h2');
+        if (!heading) return;
+        gsap.from(heading, {
+          y: 30,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: heading, start: 'top 88%', toggleActions: 'play none none reverse' },
+        });
+      });
 
       /* ══════════════════════════════════════════════════════
          11–13 — CAMPAIGN SECTIONS (EDITORIAL REVEALS)
@@ -680,13 +616,15 @@ export default function CinematicScrollController() {
       });
     });
 
-    ctxRef.current = ctx;
+    /* Recalculate trigger positions once fonts and images have settled */
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener('load', refresh);
 
     return () => {
-      cleanupFns.forEach((fn) => fn());
+      window.removeEventListener('load', refresh);
       ctx.revert();
     };
-  }, [getFingertipCoordinates]);
+  }, []);
 
   return null;
 }

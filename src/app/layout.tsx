@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { CONTACT, MEDIA, SITE, SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
 const inter = Inter({
@@ -11,13 +12,19 @@ const inter = Inter({
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
+const TITLE = "Harmony Harikesh — Identity of Science City | 4 BHK Sky Living";
+const DESCRIPTION =
+  "Gujarat's first iconic project by Advaitya Projects. Ready-to-move 4 BHK Sky Living in three 31-storey towers with a 2 Living Room Concept, suspended skywalk and 360° panoramic views at Science City Road, Ahmedabad.";
+
 export const metadata: Metadata = {
-  title: "Harmony Harikesh — Identity of Science City | 4 BHK Sky Living",
-  description:
-    "Gujarat's first iconic project by Advaitya Projects. 4 BHK Sky Living with 2 Living Room Concept and 360° Panoramic Views at Science City Road, Ahmedabad.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: SITE.name,
   keywords: [
     "Harmony Harikesh",
     "Advaitya Projects",
@@ -25,17 +32,79 @@ export const metadata: Metadata = {
     "Science City Road",
     "luxury apartments Ahmedabad",
     "sky living",
+    "ready to move 4 BHK Ahmedabad",
   ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE.name,
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "en_IN",
+    images: [
+      {
+        url: MEDIA.towers.front,
+        width: 1024,
+        height: 712,
+        alt: "The three 31-storey towers of Harmony Harikesh linked by a suspended skywalk",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [MEDIA.towers.front],
+  },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: true, email: true, address: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FAF7F2",
+  colorScheme: "light",
+};
+
+/** Structured data so search engines understand the project and its sales desk. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ApartmentComplex",
+  name: SITE.name,
+  description: DESCRIPTION,
+  url: SITE_URL,
+  image: `${SITE_URL}${MEDIA.towers.front}`,
+  logo: `${SITE_URL}${MEDIA.logo}`,
+  telephone: CONTACT.phone,
+  email: CONTACT.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Science City Road",
+    addressLocality: "Ahmedabad",
+    addressRegion: "Gujarat",
+    addressCountry: "IN",
+  },
+  numberOfBedrooms: 4,
+  brand: { "@type": "Organization", name: SITE.developer },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${inter.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <div className="scroll-progress" aria-hidden="true" />
         {children}
+        <script
+          type="application/ld+json"
+          // JSON-LD must be injected as raw JSON; content is static and built from constants.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
       </body>
     </html>
   );
