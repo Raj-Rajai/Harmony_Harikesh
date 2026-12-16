@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppConcierge from '@/components/WhatsAppConcierge';
-import EnquiryModal from '@/components/EnquiryModal';
+import EnquirySection from '@/components/EnquirySection';
 import CinematicScrollController from '@/components/CinematicScrollController';
 
 import S01_OpeningVideo from '@/components/sections/S01_OpeningVideo';
@@ -17,13 +17,14 @@ import S10_Location from '@/components/sections/S10_Location';
 import S11_RJKunalCampaign from '@/components/sections/S11_RJKunalCampaign';
 import S12_NidhiCampaign from '@/components/sections/S12_NidhiCampaign';
 import S13_DhruvikCampaign from '@/components/sections/S13_DhruvikCampaign';
+import S14_Gallery from '@/components/sections/S14_Gallery';
 
 export default function HomePage() {
   return (
     <>
       <Header />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* ── LOCKED SECTION ORDER ─────────────────────────── */}
 
         {/* 01 — Architectural Hero */}
@@ -65,11 +66,14 @@ export default function HomePage() {
         {/* 13 — Dhruvik Parekh Campaign */}
         <S13_DhruvikCampaign />
 
-        {/* Quick Enquiry */}
-        <EnquiryModal />
+        {/* 14 — Gallery (filterable, with lightbox) */}
+        <S14_Gallery />
+
+        {/* 15 — Private Consultation / Enquiry */}
+        <EnquirySection />
       </main>
 
-      {/* 14 — Footer */}
+      {/* 16 — Footer */}
       <Footer />
 
       {/* Floating WhatsApp Concierge */}

@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Harmony Harikesh — Website
 
-## Getting Started
+Single-page marketing site for **Harmony Harikesh** (Advaitya Projects), 4 BHK Sky Living at Science City Road, Ahmedabad.
 
-First, run the development server:
+Built with Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4 and GSAP ScrollTrigger.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run start    # serve the production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configuration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL used for canonical, Open Graph, sitemap and structured-data URLs (e.g. `https://www.example.com`). On Vercel it falls back to the production domain automatically. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/
+  app/
+    layout.tsx            # fonts, metadata, Open Graph, JSON-LD, skip link
+    page.tsx              # section order (S01 → S14, enquiry, footer)
+    globals.css           # design tokens + shared component classes (.btn, .eyebrow, .glass, .media-frame …)
+    api/enquire/route.ts  # enquiry endpoint → forwards to the sales desk Google Form
+    robots.ts, sitemap.ts
+  components/
+    Header.tsx, Footer.tsx, WhatsAppConcierge.tsx, EnquirySection.tsx, CampaignVideo.tsx
+    CinematicScrollController.tsx   # all GSAP scroll choreography (Urvashi journey, reveals)
+    sections/S01…S14                 # page sections in order
+  lib/constants.ts        # site facts, contact details, navigation, media paths, gallery
+```
 
-To learn more about Next.js, take a look at the following resources:
+Campaign films stream from Vercel Blob (URLs in `src/lib/constants.ts`); the `.mp4` files under `public/media` are Git LFS source copies.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Motion & accessibility
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All content is present in the server-rendered HTML. `CinematicScrollController` applies the "before" states of reveals at runtime, and skips them entirely when the visitor prefers reduced motion, so nothing is ever hidden without JavaScript.

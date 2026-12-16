@@ -1,108 +1,110 @@
-'use client';
-
-import { useRef } from 'react';
 import Image from 'next/image';
 import { MEDIA, SITE } from '@/lib/constants';
 
-export default function S09_MoveSettlePointReveal() {
-  const sectionRef = useRef<HTMLDivElement>(null);
+const FEATURES = [
+  '2 Distinct Living Room Ensembles',
+  '360° Panoramic Light & Airflow Exposure',
+  'Suspended Skywalk Connectivity',
+];
 
+export default function S09_MoveSettlePointReveal() {
   return (
     <section
       id="lifestyle"
       data-section="move-settle-point-reveal"
-      ref={sectionRef}
-      className="relative w-full min-h-screen bg-[#FAF7F2] overflow-hidden py-24"
+      aria-labelledby="lifestyle-heading"
+      className="relative w-full bg-[#FAF7F2] overflow-hidden section-padding"
     >
-      {/* Urvashi Reveal Infrastructure */}
-      <div
-        data-urvashi-reveal
-        data-anchor="finger"
-        data-state="idle"
-        className="relative w-full"
-      >
-        {/* 
-          Content that reveals strictly AFTER Urvashi moves, settles, and points.
-          The clipPath origin is dynamically calculated from her fingertip position.
-        */}
-        <div
-          className="reveal-content-container relative w-full opacity-0 will-change-transform"
-          style={{
-            clipPath: 'circle(0% at 50% 50%)',
-          }}
-        >
+      {/*
+        Content is visible in the markup; CinematicScrollController adds the circular
+        reveal on scroll (skipped for reduced motion).
+      */}
+      <div data-urvashi-reveal data-anchor="finger" data-state="idle" className="relative w-full">
+        <div className="reveal-content-container relative w-full will-change-transform">
           <div className="content-max">
-            {/* Section Heading */}
-            <div className="mb-14 border-b border-[#E0D8CC] pb-8">
-              <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#8A8378] block mb-3">
-                FIG. 05 — THE LIVING EXPERIENCE
-              </span>
-              <h2 className="heading-editorial text-4xl sm:text-5xl md:text-6xl text-[#2C2C2C] font-normal">
-                Beyond Living
-              </h2>
-              <p className="text-sm sm:text-base text-[#8A8378] font-light max-w-xl mt-4 leading-relaxed">
-                Where every square foot is orchestrated around natural light, cross-ventilation, 
+            {/* Section heading */}
+            <div className="mb-12 md:mb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-[#E0D8CC] pb-10">
+              <div className="lg:col-span-7">
+                <span className="eyebrow mb-4">Fig. 05 — The Living Experience</span>
+                <h2
+                  id="lifestyle-heading"
+                  className="heading-editorial text-4xl sm:text-5xl md:text-7xl text-[#2C2C2C] font-normal"
+                >
+                  Beyond <span className="italic text-accent-ink">Living</span>
+                </h2>
+              </div>
+              <p className="lg:col-span-5 text-lead">
+                Where every square foot is orchestrated around natural light, cross-ventilation,
                 and generous double living areas crafted for multigenerational elegance.
               </p>
             </div>
 
-            {/* Editorial Content Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-              {/* Feature Image */}
-              <div className="lg:col-span-7">
-                <div className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden shadow-2xl bg-black rounded-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+              {/* Layered interior imagery */}
+              <div className="lg:col-span-7 relative pb-16 sm:pb-20 pr-10 sm:pr-24">
+                <div className="media-frame media-zoom relative aspect-[4/5] sm:aspect-[5/6] rounded-[var(--radius-md)] shadow-[var(--shadow-lift)]">
                   <Image
-                    src={MEDIA.architecture.clubhouse}
-                    alt="Premium clubhouse and lifestyle amenities at Harmony Harikesh"
+                    src={MEDIA.campaigns.dhruvik.stills[1]}
+                    alt="Living room at Harmony Harikesh with full-height windows"
                     fill
                     className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    sizes="(max-width: 1024px) 90vw, 50vw"
                   />
-                  <div className="absolute bottom-4 left-6 text-[10px] font-mono tracking-widest text-white/80 uppercase">
-                    THE CLUBHOUSE &amp; PRIVATE LOUNGES
-                  </div>
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full glass-dark text-[10px] font-mono tracking-widest text-white uppercase">
+                    The Living Room
+                  </span>
+                </div>
+                <div className="media-frame media-zoom absolute bottom-0 right-0 w-[48%] sm:w-[44%] aspect-[4/5] rounded-[var(--radius-md)] border-[6px] border-[#FAF7F2] shadow-[var(--shadow-lift)]">
+                  <Image
+                    src={MEDIA.campaigns.dhruvik.stills[2]}
+                    alt="Master bedroom suite at Harmony Harikesh"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 45vw, 22vw"
+                  />
+                  <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full glass-dark text-[9px] font-mono tracking-widest text-white uppercase">
+                    Master Suite
+                  </span>
                 </div>
               </div>
 
-              {/* Specification & Callout Details */}
+              {/* Specification & callouts */}
               <div className="lg:col-span-5 space-y-6">
-                <div className="w-10 h-px bg-[#C09A6B]" />
-                <h3 className="heading-editorial text-2xl sm:text-3xl text-[#2C2C2C] font-normal leading-snug">
-                  4 BHK Sky Living
+                <div className="w-10 h-px bg-[#C09A6B]" aria-hidden="true" />
+                <h3 className="heading-editorial text-3xl sm:text-4xl text-[#2C2C2C] font-normal leading-snug">
+                  {SITE.type}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#8A8378] font-light leading-relaxed">
-                  Engineered with an expansive 2-Living-Room concept, generous master suites, 
+                <p className="text-sm sm:text-base text-muted font-light leading-relaxed">
+                  Engineered with an expansive 2-Living-Room concept, generous master suites,
                   and full-length glass apertures capturing 360° unobstructed Ahmedabad horizons.
                 </p>
 
-                <ul className="space-y-3 pt-2">
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#2C2C2C]">
-                    <span className="w-2 h-2 rounded-full bg-[#C09A6B]" />
-                    <span>2 Distinct Living Room Ensembles</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#2C2C2C]">
-                    <span className="w-2 h-2 rounded-full bg-[#C09A6B]" />
-                    <span>360° Panoramic Light &amp; Airflow Exposure</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#2C2C2C]">
-                    <span className="w-2 h-2 rounded-full bg-[#C09A6B]" />
-                    <span>Suspended Skywalk Connectivity</span>
-                  </li>
-                  <li className="flex items-center gap-3 text-xs sm:text-sm text-[#2C2C2C]">
-                    <span className="w-2 h-2 rounded-full bg-[#C09A6B]" />
-                    <span className="font-medium text-[#C09A6B]">{SITE.status} — Ready to Move</span>
+                <ul className="divide-y divide-[#E0D8CC] border-y border-[#E0D8CC]">
+                  {FEATURES.map((f, i) => (
+                    <li key={f} className="flex items-center gap-4 py-4 text-sm text-[#2C2C2C]">
+                      <span className="text-[11px] font-mono text-accent-ink w-6" aria-hidden="true">
+                        0{i + 1}
+                      </span>
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                  <li className="flex items-center gap-4 py-4 text-sm">
+                    <span className="w-6 flex" aria-hidden="true">
+                      <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                    </span>
+                    <span className="font-medium text-accent-ink">{SITE.status}</span>
                   </li>
                 </ul>
 
-                <div className="pt-4">
-                  <a
-                    href="#enquire"
-                    className="inline-flex items-center gap-3 bg-[#2C2C2C] text-white px-8 py-4 text-xs font-medium tracking-[0.2em] uppercase hover:bg-[#C09A6B] transition-colors duration-300 shadow-md"
-                  >
-                    <span>Schedule a Private Viewing</span>
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <a href="#enquire" className="btn btn-dark">
+                    Schedule a Private Viewing
+                    <svg className="btn-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
                     </svg>
+                  </a>
+                  <a href="#gallery" className="btn btn-outline">
+                    View Gallery
                   </a>
                 </div>
               </div>

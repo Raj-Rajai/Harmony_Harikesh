@@ -1,5 +1,3 @@
-'use client';
-
 import Image from 'next/image';
 import { MEDIA, SITE, CONTACT } from '@/lib/constants';
 
@@ -8,6 +6,7 @@ export default function S04_FullscreenVideo() {
     <section
       id="campaign-artwork"
       data-section="campaign-artwork"
+      aria-labelledby="identity-heading"
       className="relative w-full min-h-[120vh] md:min-h-[135vh] bg-[#070A10] text-white flex items-center justify-center overflow-hidden py-16 md:py-24"
     >
       {/* 
@@ -21,8 +20,7 @@ export default function S04_FullscreenVideo() {
             alt="Harmony Harikesh — 31-Storey Wireframe Architectural Towers"
             fill
             className="neon-bg-img object-contain object-center will-change-transform"
-            priority
-            sizes="100vw"
+            sizes="(max-width: 1600px) 100vw, 1600px"
           />
         </div>
         {/* Soft edge radial gradient for atmospheric depth */}
@@ -34,7 +32,7 @@ export default function S04_FullscreenVideo() {
         <div className="flex items-center gap-3.5">
           <Image
             src={MEDIA.logo}
-            alt={SITE.name}
+            alt=""
             width={44}
             height={44}
             className="w-9 h-9 sm:w-11 sm:h-11 object-contain"
@@ -50,47 +48,50 @@ export default function S04_FullscreenVideo() {
         </div>
 
         <div>
-          <span className="inline-block px-3 py-1 bg-white/10 backdrop-blur-md border border-white/15 text-[9px] sm:text-[10px] font-mono tracking-[0.2em] uppercase text-white/90">
-            GUJARAT&apos;S FIRST ICONIC PROJECT · READY TO MOVE
+          <span className="inline-block px-3 py-1.5 rounded-full glass text-[9px] sm:text-[10px] font-mono tracking-[0.2em] uppercase text-white/90">
+            <span className="hidden sm:inline">GUJARAT&apos;S FIRST ICONIC PROJECT · </span>READY TO MOVE
           </span>
         </div>
       </div>
 
-      {/* 
-        Right-Hand Side Editorial Typography Plate
-        Positioned strictly on the right side as requested by user.
+      {/*
+        Right-hand editorial typography plate (kept on the right as requested).
+        On phones it sits in a frosted panel near the top so Urvashi never covers the copy.
       */}
-      <div className="neon-text-plate absolute right-6 sm:right-10 md:right-16 lg:right-20 top-1/2 -translate-y-1/2 max-w-lg z-20 text-right pointer-events-none will-change-transform">
-        <div className="inline-block px-3 py-1 bg-black/60 backdrop-blur-md border border-[#C09A6B]/30 text-[9px] sm:text-[10px] font-mono tracking-[0.25em] uppercase text-[#C09A6B] mb-4">
+      <div className="neon-text-plate absolute right-3 left-[50%] top-[11%] sm:left-auto sm:right-10 md:right-16 lg:right-20 sm:top-1/2 sm:-translate-y-1/2 sm:max-w-lg z-20 text-right pointer-events-none will-change-transform p-4 sm:p-0 rounded-2xl glass-dark sm:bg-transparent sm:border-0 sm:backdrop-blur-none">
+        <div className="inline-block px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-[#C09A6B]/30 text-[9px] sm:text-[10px] font-mono tracking-[0.25em] uppercase text-[#C09A6B] mb-4">
           31-STOREY LANDMARK
         </div>
 
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-light italic text-white tracking-tight leading-tight mb-6 drop-shadow-2xl">
+        <h2 id="identity-heading" className="text-xl sm:text-5xl md:text-6xl font-light italic text-white tracking-tight leading-tight mb-4 sm:mb-6 drop-shadow-2xl">
           Identity Of <br />
           <span className="not-italic font-normal text-[#C09A6B]">Science City...</span>
         </h2>
 
         {/* Feature Badges */}
-        <div className="flex flex-wrap justify-end gap-2.5 sm:gap-3 mb-6 text-[10px] sm:text-[11px] font-mono tracking-wider uppercase">
-          <span className="px-3.5 py-1.5 bg-black/75 backdrop-blur-md border border-[#C09A6B]/50 text-white/95 shadow-lg">
+        <div className="flex flex-wrap justify-end gap-2 sm:gap-3 mb-4 sm:mb-6 text-[9px] sm:text-[11px] font-mono tracking-wider uppercase">
+          <span className="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-[#C09A6B]/50 text-white/95 shadow-lg">
             2 LIVING ROOM CONCEPT
           </span>
-          <span className="px-3.5 py-1.5 bg-black/75 backdrop-blur-md border border-[#C09A6B]/50 text-white/95 shadow-lg">
+          <span className="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-[#C09A6B]/50 text-white/95 shadow-lg">
             360° PANORAMIC VIEWS
           </span>
         </div>
 
-        <p className="text-xl sm:text-2xl md:text-3xl font-normal tracking-[0.18em] uppercase text-white mb-3">
+        <p className="text-base sm:text-2xl md:text-3xl font-normal tracking-[0.18em] uppercase text-white mb-3">
           4 BHK SKY LIVING
         </p>
 
-        <p className="text-xs sm:text-sm font-mono tracking-widest text-[#C09A6B]">
+        <a
+          href={`tel:${CONTACT.phone}`}
+          className="pointer-events-auto inline-block text-xs sm:text-sm font-mono tracking-widest text-[#C09A6B] hover:text-white transition-colors"
+        >
           CALL: {CONTACT.phoneDisplay}
-        </p>
+        </a>
       </div>
 
       {/* Bottom Coordinates & RERA */}
-      <div className="absolute bottom-6 left-6 sm:left-12 right-6 sm:right-12 flex justify-between items-end text-[10px] font-mono tracking-widest text-white/45 pointer-events-none z-20">
+      <div className="absolute bottom-6 left-6 sm:left-12 right-6 sm:right-12 flex justify-between items-end text-[10px] font-mono tracking-widest text-white/60 pointer-events-none z-20">
         <div>
           <span>SCIENCE CITY ROAD · AHMEDABAD</span>
         </div>
